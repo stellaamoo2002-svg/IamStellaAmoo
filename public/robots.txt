@@ -1,0 +1,6 @@
+# IamStellaAmoo
+User-agent: *
+Allow: /
+Disallow: /forms.html
+
+Sitemap: https://iamstellaamoo-website.netlify.app/sitemap.xml
