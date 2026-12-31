@@ -43,11 +43,18 @@ function Home() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden bg-background">
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div data-parallax="0.05" className="absolute -top-32 -right-32 size-[34rem] rounded-full bg-brand-soft blur-3xl" />
+          <div className="spin-slow absolute top-24 right-[38%] hidden size-40 rounded-full border border-dashed border-brand/25 lg:block" />
+          <div className="absolute bottom-10 left-[-6rem] size-72 rounded-full border border-border" />
+        </div>
         <div className="container-page grid items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
           <div className="lg:col-span-7">
             <Eyebrow className="intro">Websites · Digital Marketing · Automation</Eyebrow>
-            <h1 className="intro intro-2 mt-7 text-[3.1rem] sm:text-7xl xl:text-[5.6rem]">
-              Your Website Should Do More Than <em className="text-brand">Exist.</em>
+            <h1 className="mt-7 text-[3.1rem] sm:text-7xl xl:text-[5.6rem]">
+              <span className="line-mask"><span>Your Website</span></span>
+              <span className="line-mask line-mask-2"><span>Should Do More</span></span>
+              <span className="line-mask line-mask-3"><span>Than <em className="text-brand">Exist.</em></span></span>
             </h1>
             <p className="intro intro-3 mt-7 max-w-xl text-lg leading-relaxed text-foreground/80 md:text-xl">
               You have a website. But is it bringing in enquiries, helping customers find you, and supporting your
@@ -65,10 +72,17 @@ function Home() {
                 Explore my services
               </ButtonLink>
             </div>
+            <div aria-hidden className="intro intro-4 mt-12 hidden items-center gap-3 text-[0.7rem] font-bold tracking-[0.24em] text-muted-foreground uppercase lg:flex">
+              <span className="flex h-9 w-5.5 items-start justify-center rounded-full border border-foreground/25 pt-1.5">
+                <span className="scroll-dot size-1 rounded-full bg-brand" />
+              </span>
+              Scroll to explore
+            </div>
           </div>
 
           <div className="intro intro-3 relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-secondary">
+            <div aria-hidden className="absolute -inset-3 rounded-[2.4rem] border border-brand/20" />
+            <div className="media-zoom relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-secondary">
               {/* To change the photo, replace /public/img/stella-amoo-office.jpg */}
               <img
                 src={img(PORTRAIT, 720, { h: 900 })}
@@ -81,13 +95,28 @@ function Home() {
                 className="size-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-6 left-4 right-4 rounded-2xl border border-border bg-background/95 p-4 shadow-[0_24px_48px_-30px_rgba(0,0,0,0.45)] backdrop-blur sm:right-auto sm:-left-6 sm:w-72">
+            <div className="float-soft absolute -bottom-6 left-4 right-4 rounded-2xl border border-border bg-background/95 p-4 shadow-[0_24px_48px_-30px_rgba(0,0,0,0.45)] backdrop-blur sm:right-auto sm:-left-6 sm:w-72">
               <p className="font-display text-xl leading-tight">Stella Amoo</p>
               <p className="mt-1 text-sm text-muted-foreground">Founder, IamStellaAmoo · Squarespace Circle Member</p>
             </div>
           </div>
         </div>
       </section>
+
+      {/* MARQUEE */}
+      <div className="marquee overflow-hidden border-y border-border bg-primary py-4 text-primary-foreground" aria-hidden>
+        <div className="marquee-track flex w-max items-center gap-8 pr-8">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex items-center gap-8">
+              {['Website Design', 'SEO & Visibility', 'Lead Generation', 'Email Marketing', 'CRM & Automation', 'Social Media', 'Booking Systems', 'Analytics'].map((w) => (
+                <span key={w} className="flex items-center gap-8 font-display text-xl whitespace-nowrap italic">
+                  {w} <span className="size-1.5 rounded-full bg-brand" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* STORY */}
       <section className="section bg-secondary" aria-labelledby="story-title">
@@ -208,6 +237,7 @@ function Home() {
               return (
                 <li key={s.id} className="reveal">
                   <Link
+                    data-tilt
                     to="/services"
                     hash={s.id}
                     className="group flex h-full flex-col rounded-2xl border border-border bg-background p-6 transition-[border-color,box-shadow] duration-300 hover:border-foreground/25 hover:shadow-[0_20px_40px_-30px_rgba(0,0,0,0.35)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40"
@@ -237,7 +267,7 @@ function Home() {
       <section className="section bg-background" aria-labelledby="founder-title">
         <div className="container-page grid items-center gap-12 md:grid-cols-12 lg:gap-20">
           <div className="reveal relative mx-auto w-full max-w-sm md:col-span-5 md:max-w-none">
-            <div className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-secondary">
+            <div data-parallax="0.04" className="media-zoom aspect-[4/5] overflow-hidden rounded-[2rem] bg-secondary">
               {/* To change the photo, replace /public/img/stella-amoo-white-shirt-gold-jewelry.jpg */}
               <img
                 src={img(FOUNDER, 640, { h: 800 })}

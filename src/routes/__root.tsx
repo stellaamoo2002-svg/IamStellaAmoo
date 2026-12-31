@@ -6,6 +6,7 @@ import { NotFoundPage } from '@/components/error-pages'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { MobileQuoteBar } from '@/components/site/MobileQuoteBar'
+import { Motion } from '@/components/site/Motion'
 import { analytics, site } from '@/config/site'
 import { structuredData, trackingScripts } from '@/lib/tracking'
 
@@ -60,6 +61,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <Motion />
         <TooltipProvider>
           <div className="flex min-h-screen flex-col">
             <SiteHeader />

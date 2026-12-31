@@ -23,7 +23,7 @@ export function ProjectCard({ project, headingLevel = 'h3' }: { project: Project
   const Heading = headingLevel
   return (
     <Dialog>
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[0_24px_48px_-32px_rgba(0,0,0,0.35)] motion-reduce:transition-none">
+      <article data-tilt className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[0_24px_48px_-32px_rgba(0,0,0,0.35)] motion-reduce:transition-none">
         <div className="relative">
           <ProjectCover project={project} />
           {project.demo && (
