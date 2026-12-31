@@ -409,3 +409,13 @@ code {
   4%, 21% { opacity: 1; transform: none; }
   25%, 100% { opacity: 0; transform: translateY(-60%) rotate(-3deg); }
 }
+
+/* Typewriter caret */
+.type-caret {
+  display: inline-block; width: 0.07em; height: 0.82em; margin-left: 0.08em;
+  background: var(--brand); vertical-align: -0.08em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .type-caret { animation: caret-blink 0.85s steps(1) infinite; }
+}
+@keyframes caret-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }

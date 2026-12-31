@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { ButtonLink, Eyebrow, QuoteCta, SectionHeading } from '@/components/site/ui'
 import { ProjectCard } from '@/components/portfolio/ProjectCard'
@@ -38,6 +39,51 @@ const stages = [
   { name: 'Grow', text: 'Improve marketing, automation and customer retention.' },
 ]
 
+const TYPE_PHRASES = ['work for you.', 'grow your business.', 'convert visitors.', 'bring enquiries.', 'automate follow-up.']
+
+/** Types a phrase, pauses, deletes it, types the next — looping forever. */
+function Typewriter() {
+  const [text, setText] = useState(TYPE_PHRASES[0])
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let phrase = 0
+    let chars = TYPE_PHRASES[0].length
+    let deleting = true
+    let timer: ReturnType<typeof setTimeout>
+    const step = () => {
+      const current = TYPE_PHRASES[phrase]
+      if (deleting) {
+        chars -= 1
+        setText(current.slice(0, chars))
+        if (chars === 0) {
+          deleting = false
+          phrase = (phrase + 1) % TYPE_PHRASES.length
+          timer = setTimeout(step, 350)
+          return
+        }
+        timer = setTimeout(step, 38)
+      } else {
+        chars += 1
+        setText(TYPE_PHRASES[phrase].slice(0, chars))
+        if (chars === TYPE_PHRASES[phrase].length) {
+          deleting = true
+          timer = setTimeout(step, 1900)
+          return
+        }
+        timer = setTimeout(step, 72)
+      }
+    }
+    timer = setTimeout(step, 1900)
+    return () => clearTimeout(timer)
+  }, [])
+  return (
+    <span aria-hidden>
+      {text}
+      <span className="type-caret" />
+    </span>
+  )
+}
+
 function Home() {
   return (
     <>
@@ -51,16 +97,17 @@ function Home() {
         <div className="container-page relative z-10 grid items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
           <div className="lg:col-span-7">
             <Eyebrow className="intro !text-[oklch(0.76_0.09_16)]">Websites · Digital Marketing · Automation</Eyebrow>
-            <h1 className="mt-7 text-[3.1rem] sm:text-7xl xl:text-[5.6rem]">
-              <span className="line-mask"><span>Your Website</span></span>
-              <span className="line-mask line-mask-2"><span>Should Do More</span></span>
-              <span className="line-mask line-mask-3"><span>Than{' '}
-                <em className="rotator text-brand">
-                  <span>Exist.</span>
-                  <span aria-hidden>Attract.</span>
-                  <span aria-hidden>Convert.</span>
-                  <span aria-hidden>Grow.</span>
-                </em></span></span>
+            <h1
+              aria-label="Your website should not just exist. It should work for you, grow your business, convert visitors, bring enquiries and automate follow-up."
+              className="mt-7 text-[2.9rem] sm:text-6xl xl:text-[4.9rem]"
+            >
+              <span className="line-mask"><span>Your Website Should</span></span>
+              <span className="line-mask line-mask-2"><span>Not Just Exist.</span></span>
+              <span className="line-mask line-mask-3">
+                <span>
+                  It Should <em className="text-brand"><Typewriter /></em>
+                </span>
+              </span>
             </h1>
             <p className="intro intro-3 mt-7 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
               You have a website. But is it bringing in enquiries, helping customers find you, and supporting your
