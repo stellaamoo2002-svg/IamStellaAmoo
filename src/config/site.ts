@@ -16,12 +16,9 @@ export const site = {
   /**
    * The live website address, with no slash at the end. Used for canonical
    * links, social sharing previews and structured data.
-   * TODO: change to 'https://www.iamstellaamoo.com' once that domain is
-   * connected to this site (and update public/sitemap.xml + robots.txt).
-   * Until then the domain shows a parking page, so linking to it would break
-   * sharing previews and search listings.
+   * Connected via Cloudflare Pages (root domain redirects to www).
    */
-  url: 'https://iamstellaamoo-website.netlify.app',
+  url: 'https://www.iamstellaamoo.com',
 
   /** Default image shown when a page is shared on social media. */
   ogImage: '/img/og-image.jpg',

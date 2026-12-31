@@ -5,7 +5,7 @@ import { CUSTOM_PROJECT_ID, CUSTOM_PROJECT_LABEL, services } from '@/content/ser
 import { buttonClass } from '@/components/site/ui'
 import { trackConversion } from '@/lib/tracking'
 import { cn } from '@/lib/utils'
-import { describe, Field, FieldsetTitle, inputClass, submitToNetlify } from './fields'
+import { describe, Field, FieldsetTitle, inputClass, submitForm } from './fields'
 
 const MAX_FILE_MB = 5
 const ALLOWED_FILE = /\.(pdf|docx?|pptx?|xlsx?|txt|png|jpe?g|webp)$/i
@@ -129,7 +129,7 @@ export function QuoteForm({ initialService, custom }: { initialService?: string;
       return
     }
 
-    // Build the exact body Netlify expects: one "services" field, and no empty file.
+    // Build the exact body the form function expects: one "services" field, and no empty file.
     fd.delete('service_option')
     fd.set(
       'services',
@@ -141,7 +141,7 @@ export function QuoteForm({ initialService, custom }: { initialService?: string;
 
     setStatus('pending')
     try {
-      await submitToNetlify(fd)
+      await submitForm(fd)
       setSubmittedName(String(fd.get('full_name')).trim().split(/\s+/)[0] ?? '')
       setStatus('success')
       trackConversion('generate_lead')
@@ -189,17 +189,15 @@ export function QuoteForm({ initialService, custom }: { initialService?: string;
         ref={formRef}
         name="quote-request"
         method="POST"
-        action="/forms.html"
+        action="/api/contact"
         encType="multipart/form-data"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
         noValidate
         onSubmit={onSubmit}
         onChange={() => status === 'error' && setStatus('idle')}
         className="rounded-[1.75rem] border border-border bg-background p-5 sm:p-10"
       >
         <input type="hidden" name="form-name" value="quote-request" />
-        <input type="hidden" name="subject" value="New quote request from IamStellaAmoo.com (%{submissionId})" />
+        <input type="hidden" name="subject" value="New quote request from IamStellaAmoo.com" />
         <input type="hidden" name="request_type" value={isCustom ? 'Custom offer' : 'Quote request'} />
         <input type="hidden" name="services" value="" />
         <p className="hidden" aria-hidden>

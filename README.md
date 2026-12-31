@@ -3,12 +3,12 @@
 Personal brand and digital solutions website for Stella Amoo: websites, SEO, HubSpot CRM, email marketing and automation.
 
 ## Tech
-TanStack Start (React 19), Tailwind CSS 4, Netlify Forms (quote + contact forms, spam honeypot, file upload), Netlify Image CDN.
+TanStack Start (React 19), Tailwind CSS 4, prerendered static HTML for Cloudflare Pages. Quote + contact forms POST to `/api/contact` (a Pages Function that emails via Resend; spam honeypot, file upload). Images served from `public/img/`.
 
 ## Run locally
 ```bash
 pnpm install
-netlify dev --port 8889   # forms and image CDN only work under netlify dev / on Netlify
+pnpm dev   # forms only send where /api/contact runs (Cloudflare Pages, with RESEND_API_KEY/CONTACT_TO/MAIL_FROM set)
 ```
 
 ## Editing content

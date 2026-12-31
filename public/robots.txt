@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /forms.html
 
-Sitemap: https://iamstellaamoo-website.netlify.app/sitemap.xml
+Sitemap: https://www.iamstellaamoo.com/sitemap.xml
