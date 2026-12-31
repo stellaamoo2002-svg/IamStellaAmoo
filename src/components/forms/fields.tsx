@@ -71,12 +71,12 @@ export function FieldsetTitle({ step, title, text }: { step: string; title: stri
 }
 
 /**
- * Sends a form to Netlify Forms. Netlify stores the submission, filters spam
- * and sends the email notification. Throws if the submission was not accepted.
+ * Sends a form to the Cloudflare Pages Function at /api/contact, which
+ * emails the submission via Resend. Throws if it was not accepted.
  */
-export async function submitToNetlify(body: FormData | URLSearchParams) {
+export async function submitForm(body: FormData | URLSearchParams) {
   const isFiles = body instanceof FormData
-  const response = await fetch('/forms.html', {
+  const response = await fetch('/api/contact', {
     method: 'POST',
     // For file uploads the browser must set the multipart boundary itself.
     headers: isFiles ? undefined : { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -84,7 +84,4 @@ export async function submitToNetlify(body: FormData | URLSearchParams) {
     signal: AbortSignal.timeout(30000),
   })
   if (!response.ok) throw new Error('Submission failed')
-  // Without Netlify form handling (e.g. a plain local preview), the static file comes back unchanged.
-  const text = await response.text()
-  if (/\bdata-netlify\s*=/i.test(text)) throw new Error('Form handling is unavailable')
 }

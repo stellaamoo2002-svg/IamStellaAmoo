@@ -2,11 +2,11 @@ import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link } from '@tanstack/react-router'
 import { buttonClass } from '@/components/site/ui'
-import { describe, Field, inputClass, submitToNetlify } from './fields'
+import { describe, Field, inputClass, submitForm } from './fields'
 
 type Status = 'idle' | 'pending' | 'success' | 'error'
 
-/** A short "quick message" form for general questions. Stored by Netlify Forms as "contact". */
+/** A short "quick message" form for general questions. Emailed via the /api/contact Pages Function. */
 export function ContactForm() {
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<Partial<Record<string, string>>>({})
@@ -32,7 +32,7 @@ export function ContactForm() {
     fd.forEach((value, key) => body.append(key, String(value)))
     setStatus('pending')
     try {
-      await submitToNetlify(body)
+      await submitForm(body)
       form.reset()
       setStatus('success')
     } catch {
@@ -59,16 +59,14 @@ export function ContactForm() {
     <form
       name="contact"
       method="POST"
-      action="/forms.html"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
+      action="/api/contact"
       noValidate
       onSubmit={onSubmit}
       onChange={() => status === 'error' && setStatus('idle')}
       className="rounded-2xl border border-border bg-background p-5 sm:p-8"
     >
       <input type="hidden" name="form-name" value="contact" />
-      <input type="hidden" name="subject" value="New message from IamStellaAmoo.com (%{submissionId})" />
+      <input type="hidden" name="subject" value="New message from IamStellaAmoo.com" />
       <p className="hidden" aria-hidden>
         <label>
           Leave this empty: <input name="bot-field" tabIndex={-1} autoComplete="off" />

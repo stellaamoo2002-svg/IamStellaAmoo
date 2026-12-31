@@ -1,21 +1,18 @@
 import { site } from '@/config/site'
 
-/** Builds an optimised image URL through the Netlify Image CDN. */
-export function img(src: string, width: number, opts: { h?: number; q?: number } = {}) {
-  const params = new URLSearchParams({ url: src, w: String(width), fm: 'webp', q: String(opts.q ?? 78) })
-  if (opts.h) {
-    params.set('h', String(opts.h))
-    params.set('fit', 'cover')
-    params.set('position', 'top')
-  }
-  return `/.netlify/images?${params.toString()}`
+/**
+ * Returns the image path as-is. Images are served directly from public/img
+ * by Cloudflare Pages (previously resized via the Netlify Image CDN, which
+ * does not exist on Cloudflare). The width/height arguments are kept so
+ * call sites do not change; CSS object-fit handles the crop.
+ */
+export function img(src: string, _width?: number, _opts: { h?: number; q?: number } = {}) {
+  return src
 }
 
-/** A responsive srcset for an image at several widths. */
-export function srcSet(src: string, widths: number[], ratio?: number) {
-  return widths
-    .map((w) => `${img(src, w, ratio ? { h: Math.round(w * ratio) } : {})} ${w}w`)
-    .join(', ')
+/** Previously a responsive srcset; now the single original file. */
+export function srcSet(src: string, _widths?: number[], _ratio?: number) {
+  return src
 }
 
 /** Per-page <head> tags: unique title, description, canonical URL and social previews. */
