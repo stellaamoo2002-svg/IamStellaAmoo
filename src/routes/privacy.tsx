@@ -53,9 +53,9 @@ function Privacy() {
           <section>
             <h2>How it is stored and protected</h2>
             <p className="mt-4">
-              Form submissions are sent over a secure, encrypted connection (HTTPS) and stored by Netlify, the
-              company that hosts this website. Spam filtering is used to block automated junk messages. Only I can see
-              the submissions.
+              Form submissions are sent over a secure, encrypted connection (HTTPS) and emailed to me using Resend.
+              This website is hosted by Cloudflare. Spam filtering is used to block automated junk messages. Only I
+              can see the submissions.
             </p>
             <p>
               If we decide to work together, I may also keep your contact details in my business tools, such as

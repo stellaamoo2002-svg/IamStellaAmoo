@@ -1,13 +1,13 @@
 # AGENTS.md
 
-IamStellaAmoo personal-brand site. TanStack Start + Tailwind 4, prerendered to static HTML for Cloudflare Pages (Netlify is the pre-cutover fallback).
+IamStellaAmoo personal-brand site. TanStack Start + Tailwind 4, prerendered to static HTML for Cloudflare Pages, live at www.iamstellaamoo.com.
 
 ## Structure
 - `src/routes/` — pages: `/`, `/about`, `/services`, `/portfolio`, `/faqs`, `/get-a-quote` (with `#contact`), `/privacy`. `__root.tsx` holds header/footer, structured data, tracking scripts.
 - `src/config/site.ts` — single source for contact details, socials (placeholder flag), analytics IDs, nav.
 - `src/content/` — services, portfolio projects, FAQs as typed data. Pages render from these.
 - `src/components/site/` — header, footer, shared buttons/headings/CTA. `components/portfolio/` — cards + illustrated covers. `components/forms/` — QuoteForm, ContactForm.
-- `functions/api/contact.js` — Cloudflare Pages Function both forms POST to (`/api/contact`); it emails submissions via Resend using `RESEND_API_KEY`, `CONTACT_TO` and `MAIL_FROM` env vars. `public/forms.html`/`netlify.toml` are leftovers from Netlify, kept only until cutover.
+- `functions/api/contact.js` — Cloudflare Pages Function both forms POST to (`/api/contact`); it emails submissions via Resend using `RESEND_API_KEY`, `CONTACT_TO` and `MAIL_FROM` env vars.
 - `public/sitemap.xml`, `robots.txt` — update if domain changes.
 
 ## Conventions / decisions
