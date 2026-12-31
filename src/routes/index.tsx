@@ -39,7 +39,17 @@ const stages = [
   { name: 'Grow', text: 'Improve marketing, automation and customer retention.' },
 ]
 
-const TYPE_PHRASES = ['work for you.', 'grow your business.', 'convert visitors.', 'bring enquiries.', 'automate follow-up.']
+const TYPE_PHRASES = ['turn your website into an enquiry system.', 'grow your business with social media.', 'win clients with paid ads.', 'automate your email follow-up.', 'convert visitors into enquiries.']
+
+/** Floating solution labels around the hero portrait — kept to the edges so they never cover her face or the copy. */
+const SOLUTION_CHIPS = [
+  { label: 'Social Media', className: 'top-10 -right-2 sm:-right-7', delay: '0s' },
+  { label: 'Paid Ads', className: 'top-[30%] -left-2 sm:-left-8', delay: '0.9s' },
+  { label: 'Conversion', className: 'top-[40%] -right-2 sm:-right-8', delay: '1.8s' },
+  { label: 'Website Audit', className: 'top-[57%] -left-2 sm:-left-9', delay: '0.45s' },
+  { label: 'Lead Generation', className: 'right-3 bottom-[21%] sm:-right-5', delay: '1.35s' },
+  { label: 'Email Automation', className: 'bottom-[25%] left-3 sm:-left-6', delay: '2.25s' },
+]
 
 /** Types a phrase, pauses, deletes it, types the next — looping forever. */
 function Typewriter() {
@@ -97,18 +107,20 @@ function Home() {
         <div className="container-page relative z-10 grid items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
           <div className="lg:col-span-7">
             <Eyebrow className="intro !text-[oklch(0.76_0.09_16)]">Websites · Digital Marketing · Automation</Eyebrow>
-            <h1
-              aria-label="Your website should not just exist. It should work for you, grow your business, convert visitors, bring enquiries and automate follow-up."
-              className="mt-7 text-[2.9rem] sm:text-6xl xl:text-[4.9rem]"
-            >
-              <span className="line-mask"><span>Your Website Should</span></span>
-              <span className="line-mask line-mask-2"><span>Not Just Exist.</span></span>
-              <span className="line-mask line-mask-3">
-                <span>
-                  It Should <em className="text-brand"><Typewriter /></em>
-                </span>
-              </span>
+            <h1 className="mt-7 text-[2.6rem] sm:text-5xl xl:text-6xl">
+              <span className="line-mask"><span>Your Website</span></span>
+              <span className="line-mask line-mask-2"><span>Should Do More</span></span>
+              <span className="line-mask line-mask-3"><span>Than <em className="text-brand">Exist.</em></span></span>
             </h1>
+            <p
+              aria-label="I help service businesses turn your website into an enquiry system, grow with social media, win clients with paid ads, automate email follow-up and convert visitors into enquiries."
+              className="mt-6 flex min-h-[4.5rem] items-start font-display text-2xl leading-[1.3] text-white/90 italic sm:text-[1.7rem]"
+            >
+              <span>
+                I help service businesses{' '}
+                <span className="text-[oklch(0.78_0.08_16)]"><Typewriter /></span>
+              </span>
+            </p>
             <p className="intro intro-3 mt-7 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
               You have a website. But is it bringing in enquiries, helping customers find you, and supporting your
               business growth?
@@ -135,7 +147,7 @@ function Home() {
               <div>
                 <dt className="sr-only">Years of experience</dt>
                 <dd className="font-display text-3xl text-white">4–5<span className="text-brand"> yrs</span></dd>
-                <dd className="mt-1 text-xs tracking-wide text-white/55 uppercase">Squarespace & CMS</dd>
+                <dd className="mt-1 text-xs tracking-wide text-white/55 uppercase">Building & growing websites</dd>
               </div>
               <div>
                 <dt className="sr-only">Services</dt>
@@ -172,9 +184,17 @@ function Home() {
               </svg>
               <span className="absolute inset-0 grid place-items-center font-display text-2xl text-brand italic">S.</span>
             </div>
-            <div className="float-soft absolute -bottom-6 left-4 right-4 rounded-2xl border border-white/15 bg-white/10 p-4 shadow-[0_24px_48px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:right-auto sm:-left-6 sm:w-72">
+            <div aria-hidden className="pointer-events-none absolute inset-0 z-20">
+              {SOLUTION_CHIPS.map((chip) => (
+                <span key={chip.label} className={`solution-chip ${chip.className}`} style={{ animationDelay: chip.delay }}>
+                  <span className="size-1.5 shrink-0 rounded-full bg-brand" />
+                  {chip.label}
+                </span>
+              ))}
+            </div>
+            <div className="float-soft absolute -bottom-6 left-4 right-4 z-30 rounded-2xl border border-white/15 bg-white/10 p-4 shadow-[0_24px_48px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:right-auto sm:-left-6 sm:w-72">
               <p className="font-display text-xl leading-tight">Stella Amoo</p>
-              <p className="mt-1 text-sm text-white/65">Founder, IamStellaAmoo · Squarespace Circle Member</p>
+              <p className="mt-1 text-sm text-white/65">Digital Marketing & Growth Systems Strategist</p>
             </div>
           </div>
         </div>
