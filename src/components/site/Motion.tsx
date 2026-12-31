@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * Site-wide motion layer (no animation library needed):
@@ -13,6 +13,8 @@ import { useEffect, useRef } from 'react'
 export function Motion() {
   const barRef = useRef<HTMLDivElement>(null)
   const glowRef = useRef<HTMLDivElement>(null)
+  const ringRef = useRef<HTMLDivElement>(null)
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -20,6 +22,8 @@ export function Motion() {
     if (reduce) return
 
     document.documentElement.classList.add('js-motion')
+    const loadTimer = setTimeout(() => setLoaded(true), 2100)
+
 
     /* Reveal on scroll, with a small stagger for siblings revealed together. */
     const io = new IntersectionObserver(
@@ -40,12 +44,40 @@ export function Motion() {
       root.querySelectorAll('.reveal:not(.is-inview)').forEach((el) => io.observe(el))
     }
     watch(document)
+/* Split headings into words for staggered reveals. */
+    const split = (root: ParentNode) => {
+      root.querySelectorAll<HTMLElement>('[data-split]:not([data-split-done])').forEach((el) => {
+        el.dataset.splitDone = '1'
+        const walk = (node: Node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const frag = document.createDocumentFragment()
+            ;(node.textContent || '').split(/(\s+)/).forEach((part) => {
+              if (!part.trim()) { frag.append(part); return }
+              const span = document.createElement('span')
+              span.className = 'split-word'
+              span.textContent = part
+              frag.append(span)
+            })
+            node.replaceWith(frag)
+          } else if (node instanceof HTMLElement && !node.classList.contains('split-word')) {
+            ;[...node.childNodes].forEach(walk)
+          }
+        }
+        ;[...el.childNodes].forEach(walk)
+        el.querySelectorAll<HTMLElement>('.split-word').forEach((w, i) => {
+          w.style.transitionDelay = `${i * 45}ms`
+        })
+        io.observe(el)
+      })
+    }
+    split(document)
     const mo = new MutationObserver((mutations) => {
       for (const m of mutations) {
         m.addedNodes.forEach((node) => {
           if (node instanceof HTMLElement) {
             if (node.classList.contains('reveal')) io.observe(node)
             watch(node)
+            split(node)
           }
         })
       }
@@ -89,12 +121,16 @@ export function Motion() {
         if (glowRef.current) {
           glowRef.current.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`
         }
+        if (ringRef.current) {
+          ringRef.current.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`
+        }
         raf = requestAnimationFrame(loop)
       }
       const onMove = (e: PointerEvent) => {
         targetX = e.clientX
         targetY = e.clientY
         if (glowRef.current) glowRef.current.style.opacity = '1'
+        if (ringRef.current) ringRef.current.style.opacity = '1'
       }
       window.addEventListener('pointermove', onMove, { passive: true })
       raf = requestAnimationFrame(loop)
@@ -104,6 +140,8 @@ export function Motion() {
       })
 
       const onOver = (e: PointerEvent) => {
+        const interactive = (e.target as HTMLElement).closest('a, button, [role="button"]')
+        ringRef.current?.classList.toggle('is-hover', Boolean(interactive))
         const magnetic = (e.target as HTMLElement).closest<HTMLElement>('[data-magnetic]')
         if (magnetic && !magnetic.dataset.magnetBound) {
           magnetic.dataset.magnetBound = '1'
@@ -124,7 +162,7 @@ export function Motion() {
             const r = tilt.getBoundingClientRect()
             const px = (ev.clientX - r.left) / r.width - 0.5
             const py = (ev.clientY - r.top) / r.height - 0.5
-            tilt.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) translateY(-4px)`
+            tilt.style.transform = `perspective(900px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg) translateY(-6px) scale(1.015)`
           })
           tilt.addEventListener('pointerleave', () => {
             tilt.style.transform = ''
@@ -140,6 +178,7 @@ export function Motion() {
       mo.disconnect()
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
+      clearTimeout(loadTimer)
       cleanups.forEach((fn) => fn())
       document.documentElement.classList.remove('js-motion')
     }
@@ -149,6 +188,14 @@ export function Motion() {
     <>
       <div ref={barRef} aria-hidden className="scroll-progress" />
       <div ref={glowRef} aria-hidden className="cursor-glow" />
+      <div ref={ringRef} aria-hidden className="cursor-ring" />
+      {!loaded && (
+        <div aria-hidden className="preloader">
+          <span>
+            IamStella<em>Amoo</em>
+          </span>
+        </div>
+      )}
     </>
   )
 }

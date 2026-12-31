@@ -42,38 +42,39 @@ function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden bg-background">
+      <section className="grain relative overflow-hidden bg-[#0d0b0b] text-white">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div data-parallax="0.05" className="absolute -top-32 -right-32 size-[34rem] rounded-full bg-brand-soft blur-3xl" />
+          <div data-parallax="0.05" className="absolute -top-32 -right-32 size-[34rem] rounded-full bg-brand/25 blur-3xl" />
+          <div data-parallax="0.12" aria-hidden className="text-outline absolute -bottom-10 left-0 font-display text-[22vw] leading-none font-semibold tracking-tight uppercase select-none">Grow</div>
           <div className="spin-slow absolute top-24 right-[38%] hidden size-40 rounded-full border border-dashed border-brand/25 lg:block" />
           <div className="absolute bottom-10 left-[-6rem] size-72 rounded-full border border-border" />
         </div>
         <div className="container-page grid items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
           <div className="lg:col-span-7">
-            <Eyebrow className="intro">Websites · Digital Marketing · Automation</Eyebrow>
+            <Eyebrow className="intro !text-[oklch(0.78_0.1_40)]">Websites · Digital Marketing · Automation</Eyebrow>
             <h1 className="mt-7 text-[3.1rem] sm:text-7xl xl:text-[5.6rem]">
               <span className="line-mask"><span>Your Website</span></span>
               <span className="line-mask line-mask-2"><span>Should Do More</span></span>
               <span className="line-mask line-mask-3"><span>Than <em className="text-brand">Exist.</em></span></span>
             </h1>
-            <p className="intro intro-3 mt-7 max-w-xl text-lg leading-relaxed text-foreground/80 md:text-xl">
+            <p className="intro intro-3 mt-7 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
               You have a website. But is it bringing in enquiries, helping customers find you, and supporting your
               business growth?
             </p>
-            <p className="intro intro-3 mt-4 max-w-xl leading-relaxed text-muted-foreground">
+            <p className="intro intro-3 mt-4 max-w-xl leading-relaxed text-white/60">
               I’m Stella Amoo. I help businesses build, improve, market and manage their online presence, so their
               website stops sitting quietly and starts working for them.
             </p>
             <div className="intro intro-4 mt-9 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink to="/get-a-quote" arrow>
+              <ButtonLink to="/get-a-quote" variant="light" arrow>
                 Get a free quote
               </ButtonLink>
-              <ButtonLink to="/services" variant="outline">
+              <ButtonLink to="/services" variant="ghostLight">
                 Explore my services
               </ButtonLink>
             </div>
-            <div aria-hidden className="intro intro-4 mt-12 hidden items-center gap-3 text-[0.7rem] font-bold tracking-[0.24em] text-muted-foreground uppercase lg:flex">
-              <span className="flex h-9 w-5.5 items-start justify-center rounded-full border border-foreground/25 pt-1.5">
+            <div aria-hidden className="intro intro-4 mt-12 hidden items-center gap-3 text-[0.7rem] font-bold tracking-[0.24em] text-white/50 uppercase lg:flex">
+              <span className="flex h-9 w-5.5 items-start justify-center rounded-full border border-white/30 pt-1.5">
                 <span className="scroll-dot size-1 rounded-full bg-brand" />
               </span>
               Scroll to explore
@@ -92,25 +93,46 @@ function Home() {
                 width={720}
                 height={900}
                 fetchPriority="high"
-                className="size-full object-cover"
+                className="size-full object-cover grayscale transition-[filter] duration-700 hover:grayscale-0"
               />
             </div>
-            <div className="float-soft absolute -bottom-6 left-4 right-4 rounded-2xl border border-border bg-background/95 p-4 shadow-[0_24px_48px_-30px_rgba(0,0,0,0.45)] backdrop-blur sm:right-auto sm:-left-6 sm:w-72">
+            <div aria-hidden className="absolute -top-8 -left-8 hidden size-28 sm:block">
+              <svg viewBox="0 0 100 100" className="spin-slow size-full fill-white/80">
+                <defs><path id="badge-circle" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" /></defs>
+                <text fontSize="9.5" letterSpacing="2.5"><textPath href="#badge-circle">IAMSTELLAAMOO · WEBSITES · GROWTH ·</textPath></text>
+              </svg>
+              <span className="absolute inset-0 grid place-items-center font-display text-2xl text-brand italic">S.</span>
+            </div>
+            <div className="float-soft absolute -bottom-6 left-4 right-4 rounded-2xl border border-white/15 bg-white/10 p-4 shadow-[0_24px_48px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:right-auto sm:-left-6 sm:w-72">
               <p className="font-display text-xl leading-tight">Stella Amoo</p>
-              <p className="mt-1 text-sm text-muted-foreground">Founder, IamStellaAmoo · Squarespace Circle Member</p>
+              <p className="mt-1 text-sm text-white/65">Founder, IamStellaAmoo · Squarespace Circle Member</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* MARQUEE */}
-      <div className="marquee overflow-hidden border-y border-border bg-primary py-4 text-primary-foreground" aria-hidden>
+      <div className="marquee relative z-10 overflow-hidden bg-primary py-6 text-primary-foreground" aria-hidden>
         <div className="marquee-track flex w-max items-center gap-8 pr-8">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex items-center gap-8">
               {['Website Design', 'SEO & Visibility', 'Lead Generation', 'Email Marketing', 'CRM & Automation', 'Social Media', 'Booking Systems', 'Analytics'].map((w) => (
-                <span key={w} className="flex items-center gap-8 font-display text-xl whitespace-nowrap italic">
+                <span key={w} className="flex items-center gap-8 font-display text-3xl whitespace-nowrap italic">
                   {w} <span className="size-1.5 rounded-full bg-brand" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="marquee -mt-3 -rotate-1 overflow-hidden bg-brand py-2.5 text-white shadow-lg" aria-hidden>
+        <div className="marquee-track-rev flex w-max items-center gap-8 pr-8">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex items-center gap-8">
+              {['Get Found', 'Get Enquiries', 'Manage Leads', 'Grow'].map((w) => (
+                <span key={w} className="flex items-center gap-8 text-xs font-bold tracking-[0.28em] whitespace-nowrap uppercase">
+                  {w} <span className="size-1.5 rounded-full bg-white/80" />
                 </span>
               ))}
             </div>
@@ -240,7 +262,7 @@ function Home() {
                     data-tilt
                     to="/services"
                     hash={s.id}
-                    className="group flex h-full flex-col rounded-2xl border border-border bg-background p-6 transition-[border-color,box-shadow] duration-300 hover:border-foreground/25 hover:shadow-[0_20px_40px_-30px_rgba(0,0,0,0.35)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40"
+                    className="service-card group flex h-full flex-col rounded-2xl border border-border bg-background p-6 transition-[border-color,box-shadow] duration-300 hover:border-foreground/25 hover:shadow-[0_20px_40px_-30px_rgba(0,0,0,0.35)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40"
                   >
                     <div className="flex items-start justify-between">
                       <span className="inline-flex size-11 items-center justify-center rounded-full bg-brand-soft text-brand">

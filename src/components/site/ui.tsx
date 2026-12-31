@@ -61,7 +61,7 @@ export function PageHeader({
     <header className="border-b border-border bg-background">
       <div className="container-page pt-14 pb-14 md:pt-24 md:pb-20">
         <Eyebrow className="intro">{eyebrow}</Eyebrow>
-        <h1 className="intro intro-2 mt-6 max-w-4xl text-[2.75rem] sm:text-6xl md:text-7xl">{title}</h1>
+        <h1 data-split className="intro intro-2 mt-6 max-w-4xl text-[2.75rem] sm:text-6xl md:text-7xl">{title}</h1>
         {intro && (
           <div className="intro intro-3 mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
             {intro}
@@ -89,7 +89,7 @@ export function SectionHeading({
   return (
     <div className={cn('reveal max-w-3xl', align === 'center' && 'mx-auto text-center', className)}>
       {eyebrow && <Eyebrow className={align === 'center' ? 'justify-center' : undefined}>{eyebrow}</Eyebrow>}
-      <h2 className="mt-5 text-4xl sm:text-5xl md:text-[3.5rem]">{title}</h2>
+      <h2 data-split className="mt-5 text-4xl sm:text-5xl md:text-[3.5rem]">{title}</h2>
       {intro && <div className="mt-5 text-lg leading-relaxed text-muted-foreground">{intro}</div>}
     </div>
   )
