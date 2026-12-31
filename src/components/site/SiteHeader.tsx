@@ -19,7 +19,7 @@ export function Logo({ className }: { className?: string }) {
 }
 
 const linkBase =
-  'relative rounded-sm py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40'
+  'link-underline relative rounded-sm py-2 text-[0.92rem] font-medium text-foreground/75 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40'
 const activeUnderline =
   'text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-brand'
 

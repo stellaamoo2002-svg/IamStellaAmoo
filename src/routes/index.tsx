@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { ButtonLink, Eyebrow, QuoteCta, SectionHeading } from '@/components/site/ui'
 import { ProjectCard } from '@/components/portfolio/ProjectCard'
@@ -38,37 +39,124 @@ const stages = [
   { name: 'Grow', text: 'Improve marketing, automation and customer retention.' },
 ]
 
+const TYPE_PHRASES = ['turn websites into enquiry systems.', 'grow your business with social media.', 'win clients with paid ads.', 'automate your email follow-up.', 'convert visitors into enquiries.']
+
+/** Floating solution labels around the hero portrait — kept to the edges so they never cover her face or the copy. */
+const SOLUTION_CHIPS = [
+  { label: 'Social Media', className: 'top-[9%] -right-2 sm:-right-6', delay: '0s' },
+  { label: 'Paid Ads', className: 'top-[30%] -left-2 sm:-left-6', delay: '1.1s' },
+  { label: 'Conversion', className: 'top-[52%] -right-2 sm:-right-6', delay: '2.2s' },
+  { label: 'Website Audit', className: 'top-[71%] -left-2 sm:-left-6', delay: '0.55s' },
+]
+
+/** Types a phrase, pauses, deletes it, types the next — looping forever. */
+function Typewriter() {
+  const [text, setText] = useState(TYPE_PHRASES[0])
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let phrase = 0
+    let chars = TYPE_PHRASES[0].length
+    let deleting = true
+    let timer: ReturnType<typeof setTimeout>
+    const step = () => {
+      const current = TYPE_PHRASES[phrase]
+      if (deleting) {
+        chars -= 1
+        setText(current.slice(0, chars))
+        if (chars === 0) {
+          deleting = false
+          phrase = (phrase + 1) % TYPE_PHRASES.length
+          timer = setTimeout(step, 350)
+          return
+        }
+        timer = setTimeout(step, 38)
+      } else {
+        chars += 1
+        setText(TYPE_PHRASES[phrase].slice(0, chars))
+        if (chars === TYPE_PHRASES[phrase].length) {
+          deleting = true
+          timer = setTimeout(step, 1900)
+          return
+        }
+        timer = setTimeout(step, 72)
+      }
+    }
+    timer = setTimeout(step, 1900)
+    return () => clearTimeout(timer)
+  }, [])
+  return (
+    <span aria-hidden>
+      {text}
+      <span className="type-caret" />
+    </span>
+  )
+}
+
 function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden bg-background">
-        <div className="container-page grid items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
+      <section className="grain relative overflow-hidden bg-[#0d0b0b] text-white">
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div data-parallax="0.05" className="absolute -top-32 -right-32 size-[34rem] rounded-full bg-brand/25 blur-3xl" />
+        </div>
+        <div className="container-page relative z-10 grid items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
           <div className="lg:col-span-7">
-            <Eyebrow className="intro">Websites · Digital Marketing · Automation</Eyebrow>
-            <h1 className="intro intro-2 mt-7 text-[3.1rem] sm:text-7xl xl:text-[5.6rem]">
-              Your Website Should Do More Than <em className="text-brand">Exist.</em>
+            <Eyebrow className="intro !text-[oklch(0.76_0.09_16)]">Websites · Digital Marketing · Automation</Eyebrow>
+            <h1 className="mt-7 text-[2.75rem] sm:text-[3.4rem] xl:text-[4rem]">
+              <span className="line-mask"><span>Your Website</span></span>
+              <span className="line-mask line-mask-2"><span>Should Do More</span></span>
+              <span className="line-mask line-mask-3"><span>Than <em className="text-brand">Exist.</em></span></span>
             </h1>
-            <p className="intro intro-3 mt-7 max-w-xl text-lg leading-relaxed text-foreground/80 md:text-xl">
+            <div className="intro intro-2 mt-8">
+              <p className="text-lg font-semibold tracking-wide text-white/85 sm:text-xl">I help service businesses</p>
+              <p
+                aria-label="Turn websites into enquiry systems, grow your business with social media, win clients with paid ads, automate your email follow-up and convert visitors into enquiries."
+                className="mt-1 min-h-[4.8rem] font-display text-[1.9rem] leading-[1.2] text-[oklch(0.8_0.08_16)] italic sm:min-h-[2.8rem] sm:text-4xl"
+              >
+                <Typewriter />
+              </p>
+            </div>
+            <p className="intro intro-3 mt-5 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
               You have a website. But is it bringing in enquiries, helping customers find you, and supporting your
               business growth?
             </p>
-            <p className="intro intro-3 mt-4 max-w-xl leading-relaxed text-muted-foreground">
-              I’m Stella Amoo. I help businesses build, improve, market and manage their online presence, so their
-              website stops sitting quietly and starts working for them.
-            </p>
             <div className="intro intro-4 mt-9 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink to="/get-a-quote" arrow>
+              <ButtonLink to="/get-a-quote" variant="light" arrow>
                 Get a free quote
               </ButtonLink>
-              <ButtonLink to="/services" variant="outline">
+              <ButtonLink to="/services" variant="ghostLight">
                 Explore my services
               </ButtonLink>
             </div>
+            <div aria-hidden className="intro intro-4 mt-12 hidden items-center gap-3 text-[0.7rem] font-bold tracking-[0.24em] text-white/50 uppercase lg:flex">
+              <span className="flex h-9 w-5.5 items-start justify-center rounded-full border border-white/30 pt-1.5">
+                <span className="scroll-dot size-1 rounded-full bg-brand" />
+              </span>
+              Scroll to explore
+            </div>
+            <dl className="intro intro-4 mt-10 grid max-w-xl grid-cols-3 gap-6 border-t border-white/15 pt-6">
+              <div>
+                <dt className="sr-only">Years of experience</dt>
+                <dd className="font-display text-3xl text-white">4–5<span className="text-brand"> yrs</span></dd>
+                <dd className="mt-1 text-xs tracking-wide text-white/55 uppercase">Building & growing websites</dd>
+              </div>
+              <div>
+                <dt className="sr-only">Services</dt>
+                <dd className="font-display text-3xl text-white"><span data-count="10">10</span></dd>
+                <dd className="mt-1 text-xs tracking-wide text-white/55 uppercase">Areas of support</dd>
+              </div>
+              <div>
+                <dt className="sr-only">Journey steps</dt>
+                <dd className="font-display text-3xl text-white"><span data-count="5">5</span><span className="text-brand"> steps</span></dd>
+                <dd className="mt-1 text-xs tracking-wide text-white/55 uppercase">Build to grow</dd>
+              </div>
+            </dl>
           </div>
 
           <div className="intro intro-3 relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-secondary">
+            <div aria-hidden className="absolute -inset-3 rounded-[2.4rem] border border-brand/20" />
+            <div className="media-zoom relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-secondary">
               {/* To change the photo, replace /public/img/stella-amoo-office.jpg */}
               <img
                 src={img(PORTRAIT, 720, { h: 900 })}
@@ -78,16 +166,39 @@ function Home() {
                 width={720}
                 height={900}
                 fetchPriority="high"
-                className="size-full object-cover"
+                className="size-full object-cover grayscale transition-[filter] duration-700 hover:grayscale-0"
               />
             </div>
-            <div className="absolute -bottom-6 left-4 right-4 rounded-2xl border border-border bg-background/95 p-4 shadow-[0_24px_48px_-30px_rgba(0,0,0,0.45)] backdrop-blur sm:right-auto sm:-left-6 sm:w-72">
+            <div aria-hidden className="pointer-events-none absolute inset-0 z-20">
+              {SOLUTION_CHIPS.map((chip) => (
+                <span key={chip.label} className={`solution-chip ${chip.className}`} style={{ animationDelay: chip.delay }}>
+                  <span className="size-1.5 shrink-0 rounded-full bg-brand" />
+                  {chip.label}
+                </span>
+              ))}
+            </div>
+            <div className="float-soft absolute -bottom-6 left-4 right-4 z-30 rounded-2xl border border-white/15 bg-white/10 p-4 shadow-[0_24px_48px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md sm:right-auto sm:-left-6 sm:w-72">
               <p className="font-display text-xl leading-tight">Stella Amoo</p>
-              <p className="mt-1 text-sm text-muted-foreground">Founder, IamStellaAmoo · Squarespace Circle Member</p>
+              <p className="mt-1 text-sm text-white/65">Digital Marketing & Growth Systems Strategist</p>
             </div>
           </div>
         </div>
       </section>
+
+      {/* MARQUEE */}
+      <div className="marquee relative z-10 overflow-hidden bg-primary py-6 text-primary-foreground" aria-hidden>
+        <div className="marquee-track flex w-max items-center gap-8 pr-8">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex items-center gap-8">
+              {['Website Design', 'SEO & Visibility', 'Lead Generation', 'Email Marketing', 'CRM & Automation', 'Social Media', 'Booking Systems', 'Analytics'].map((w) => (
+                <span key={w} className="flex items-center gap-8 font-display text-3xl whitespace-nowrap italic">
+                  {w} <span className="size-1.5 rounded-full bg-brand" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* STORY */}
       <section className="section bg-secondary" aria-labelledby="story-title">
@@ -141,8 +252,8 @@ function Home() {
             </div>
 
             <div className="reveal mt-8 rounded-2xl bg-primary p-6 text-primary-foreground sm:p-8">
-              <p className="eyebrow !text-[oklch(0.8_0.07_40)]">Where I come in</p>
-              <p className="mt-4 font-display text-[1.9rem] leading-snug text-white">
+              <p className="eyebrow !text-[oklch(0.78_0.08_16)]">Where I come in</p>
+              <p data-fill className="text-fill mt-4 font-display text-[1.9rem] leading-snug">
                 IamStellaAmoo is the human support behind your online business: building, fixing, improving and
                 connecting the pieces so your website actually helps you grow.
               </p>
@@ -208,9 +319,10 @@ function Home() {
               return (
                 <li key={s.id} className="reveal">
                   <Link
+                    data-tilt
                     to="/services"
                     hash={s.id}
-                    className="group flex h-full flex-col rounded-2xl border border-border bg-background p-6 transition-[border-color,box-shadow] duration-300 hover:border-foreground/25 hover:shadow-[0_20px_40px_-30px_rgba(0,0,0,0.35)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40"
+                    className="service-card group flex h-full flex-col rounded-2xl border border-border bg-background p-6 transition-[border-color,box-shadow] duration-300 hover:border-foreground/25 hover:shadow-[0_20px_40px_-30px_rgba(0,0,0,0.35)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40"
                   >
                     <div className="flex items-start justify-between">
                       <span className="inline-flex size-11 items-center justify-center rounded-full bg-brand-soft text-brand">
@@ -237,7 +349,7 @@ function Home() {
       <section className="section bg-background" aria-labelledby="founder-title">
         <div className="container-page grid items-center gap-12 md:grid-cols-12 lg:gap-20">
           <div className="reveal relative mx-auto w-full max-w-sm md:col-span-5 md:max-w-none">
-            <div className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-secondary">
+            <div className="reveal clip-reveal media-zoom aspect-[4/5] overflow-hidden rounded-[2rem] bg-secondary">
               {/* To change the photo, replace /public/img/stella-amoo-white-shirt-gold-jewelry.jpg */}
               <img
                 src={img(FOUNDER, 640, { h: 800 })}

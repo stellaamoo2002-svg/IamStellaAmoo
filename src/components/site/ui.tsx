@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 /** Shared button styles so every call-to-action looks the same. */
 export const btn = {
-  base: 'group inline-flex items-center justify-center gap-2 rounded-full text-[0.78rem] font-bold uppercase tracking-[0.14em] transition-[background-color,color,border-color,box-shadow,transform] duration-200 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 active:translate-y-px motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-60',
+  base: 'btn-sheen group inline-flex items-center justify-center gap-2 rounded-full text-[0.78rem] font-bold uppercase tracking-[0.14em] transition-[background-color,color,border-color,box-shadow,transform] duration-200 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 active:translate-y-px motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-60',
   size: 'h-12 px-6 sm:px-7',
   sizeSm: 'h-10 px-5',
   primary: 'bg-primary text-primary-foreground hover:bg-brand shadow-[0_1px_0_rgba(0,0,0,0.04)]',
@@ -29,7 +29,7 @@ export function ButtonLink({
   ...props
 }: ComponentProps<typeof Link> & { variant?: Variant; small?: boolean; arrow?: boolean; children: ReactNode }) {
   return (
-    <Link className={buttonClass(variant, small, className)} {...props}>
+    <Link data-magnetic className={buttonClass(variant, small, className)} {...props}>
       {children}
       {arrow && (
         <ArrowRight
@@ -61,7 +61,7 @@ export function PageHeader({
     <header className="border-b border-border bg-background">
       <div className="container-page pt-14 pb-14 md:pt-24 md:pb-20">
         <Eyebrow className="intro">{eyebrow}</Eyebrow>
-        <h1 className="intro intro-2 mt-6 max-w-4xl text-[2.75rem] sm:text-6xl md:text-7xl">{title}</h1>
+        <h1 data-split className="intro intro-2 mt-6 max-w-4xl text-[2.75rem] sm:text-6xl md:text-7xl">{title}</h1>
         {intro && (
           <div className="intro intro-3 mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
             {intro}
@@ -89,7 +89,7 @@ export function SectionHeading({
   return (
     <div className={cn('reveal max-w-3xl', align === 'center' && 'mx-auto text-center', className)}>
       {eyebrow && <Eyebrow className={align === 'center' ? 'justify-center' : undefined}>{eyebrow}</Eyebrow>}
-      <h2 className="mt-5 text-4xl sm:text-5xl md:text-[3.5rem]">{title}</h2>
+      <h2 data-split className="mt-5 text-4xl sm:text-5xl md:text-[3.5rem]">{title}</h2>
       {intro && <div className="mt-5 text-lg leading-relaxed text-muted-foreground">{intro}</div>}
     </div>
   )
@@ -107,9 +107,9 @@ export function QuoteCta({
     <section className="section bg-background" aria-labelledby="cta-title">
       <div className="container-page">
         <div className="reveal relative overflow-hidden rounded-[1.75rem] bg-primary px-6 py-14 text-primary-foreground sm:px-12 md:px-16 md:py-20">
-          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full border border-white/10" />
-          <div aria-hidden className="pointer-events-none absolute -right-8 -top-8 size-48 rounded-full border border-white/10" />
-          <p className="eyebrow !text-[oklch(0.8_0.07_40)]">Ready when you are</p>
+          <div aria-hidden className="spin-slow pointer-events-none absolute -right-24 -top-24 size-80 rounded-full border border-dashed border-white/15" />
+          <div aria-hidden className="pulse-ring pointer-events-none absolute -right-8 -top-8 size-48 rounded-full border border-white/10" />
+          <p className="eyebrow !text-[oklch(0.78_0.08_16)]">Ready when you are</p>
           <h2 id="cta-title" className="mt-5 max-w-3xl text-4xl text-white sm:text-5xl md:text-6xl">
             {title}
           </h2>
