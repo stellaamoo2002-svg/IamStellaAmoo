@@ -39,16 +39,14 @@ const stages = [
   { name: 'Grow', text: 'Improve marketing, automation and customer retention.' },
 ]
 
-const TYPE_PHRASES = ['turn your website into an enquiry system.', 'grow your business with social media.', 'win clients with paid ads.', 'automate your email follow-up.', 'convert visitors into enquiries.']
+const TYPE_PHRASES = ['turn websites into enquiry systems.', 'grow your business with social media.', 'win clients with paid ads.', 'automate your email follow-up.', 'convert visitors into enquiries.']
 
 /** Floating solution labels around the hero portrait — kept to the edges so they never cover her face or the copy. */
 const SOLUTION_CHIPS = [
-  { label: 'Social Media', className: 'top-10 -right-2 sm:-right-7', delay: '0s' },
-  { label: 'Paid Ads', className: 'top-[30%] -left-2 sm:-left-8', delay: '0.9s' },
-  { label: 'Conversion', className: 'top-[40%] -right-2 sm:-right-8', delay: '1.8s' },
-  { label: 'Website Audit', className: 'top-[57%] -left-2 sm:-left-9', delay: '0.45s' },
-  { label: 'Lead Generation', className: 'right-3 bottom-[21%] sm:-right-5', delay: '1.35s' },
-  { label: 'Email Automation', className: 'bottom-[25%] left-3 sm:-left-6', delay: '2.25s' },
+  { label: 'Social Media', className: 'top-[9%] -right-2 sm:-right-6', delay: '0s' },
+  { label: 'Paid Ads', className: 'top-[30%] -left-2 sm:-left-6', delay: '1.1s' },
+  { label: 'Conversion', className: 'top-[52%] -right-2 sm:-right-6', delay: '2.2s' },
+  { label: 'Website Audit', className: 'top-[71%] -left-2 sm:-left-6', delay: '0.55s' },
 ]
 
 /** Types a phrase, pauses, deletes it, types the next — looping forever. */
@@ -101,33 +99,27 @@ function Home() {
       <section className="grain relative overflow-hidden bg-[#0d0b0b] text-white">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div data-parallax="0.05" className="absolute -top-32 -right-32 size-[34rem] rounded-full bg-brand/25 blur-3xl" />
-          <div data-parallax="0.12" aria-hidden className="text-outline absolute right-0 -bottom-6 font-display text-[16vw] opacity-60 leading-none font-semibold tracking-tight uppercase select-none">Grow</div>
-          <div className="spin-slow absolute top-16 right-[6%] hidden size-32 rounded-full border border-dashed border-brand/20 lg:block" />
         </div>
         <div className="container-page relative z-10 grid items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
           <div className="lg:col-span-7">
             <Eyebrow className="intro !text-[oklch(0.76_0.09_16)]">Websites · Digital Marketing · Automation</Eyebrow>
-            <h1 className="mt-7 text-[2.6rem] sm:text-5xl xl:text-6xl">
+            <h1 className="mt-7 text-[2.75rem] sm:text-[3.4rem] xl:text-[4rem]">
               <span className="line-mask"><span>Your Website</span></span>
               <span className="line-mask line-mask-2"><span>Should Do More</span></span>
               <span className="line-mask line-mask-3"><span>Than <em className="text-brand">Exist.</em></span></span>
             </h1>
-            <p
-              aria-label="I help service businesses turn your website into an enquiry system, grow with social media, win clients with paid ads, automate email follow-up and convert visitors into enquiries."
-              className="mt-6 flex min-h-[4.5rem] items-start font-display text-2xl leading-[1.3] text-white/90 italic sm:text-[1.7rem]"
-            >
-              <span>
-                I help service businesses{' '}
-                <span className="text-[oklch(0.78_0.08_16)]"><Typewriter /></span>
-              </span>
-            </p>
-            <p className="intro intro-3 mt-7 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
+            <div className="intro intro-2 mt-8">
+              <p className="text-lg font-semibold tracking-wide text-white/85 sm:text-xl">I help service businesses</p>
+              <p
+                aria-label="Turn websites into enquiry systems, grow your business with social media, win clients with paid ads, automate your email follow-up and convert visitors into enquiries."
+                className="mt-1 min-h-[4.8rem] font-display text-[1.9rem] leading-[1.2] text-[oklch(0.8_0.08_16)] italic sm:min-h-[2.8rem] sm:text-4xl"
+              >
+                <Typewriter />
+              </p>
+            </div>
+            <p className="intro intro-3 mt-5 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
               You have a website. But is it bringing in enquiries, helping customers find you, and supporting your
               business growth?
-            </p>
-            <p className="intro intro-3 mt-4 max-w-xl leading-relaxed text-white/60">
-              I’m Stella Amoo. I help businesses build, improve, market and manage their online presence, so their
-              website stops sitting quietly and starts working for them.
             </p>
             <div className="intro intro-4 mt-9 flex flex-col gap-3 sm:flex-row">
               <ButtonLink to="/get-a-quote" variant="light" arrow>
@@ -176,13 +168,6 @@ function Home() {
                 fetchPriority="high"
                 className="size-full object-cover grayscale transition-[filter] duration-700 hover:grayscale-0"
               />
-            </div>
-            <div aria-hidden className="absolute top-4 left-4 hidden size-24 sm:block">
-              <svg viewBox="0 0 100 100" className="spin-slow size-full fill-white/80">
-                <defs><path id="badge-circle" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" /></defs>
-                <text fontSize="9.5" letterSpacing="2.5"><textPath href="#badge-circle">IAMSTELLAAMOO · WEBSITES · GROWTH ·</textPath></text>
-              </svg>
-              <span className="absolute inset-0 grid place-items-center font-display text-2xl text-brand italic">S.</span>
             </div>
             <div aria-hidden className="pointer-events-none absolute inset-0 z-20">
               {SOLUTION_CHIPS.map((chip) => (
