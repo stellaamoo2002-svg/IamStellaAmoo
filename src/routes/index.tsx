@@ -19,7 +19,7 @@ export const Route = createFileRoute('/')({
 })
 
 const PORTRAIT = '/img/stella-amoo-office.jpg'
-const FOUNDER = '/img/stella-amoo-white-shirt-gold-jewelry.jpg'
+const EXPERT = '/img/stella-amoo-pinstripe-arms-folded.jpg'
 
 const struggles = [
   { title: 'No enquiries', text: 'People visit, look around and leave without getting in touch.' },
@@ -345,17 +345,17 @@ function Home() {
         </div>
       </section>
 
-      {/* FOUNDER */}
-      <section className="section bg-background" aria-labelledby="founder-title">
+      {/* EXPERT */}
+      <section className="section bg-background" aria-labelledby="expert-title">
         <div className="container-page grid items-center gap-12 md:grid-cols-12 lg:gap-20">
           <div className="reveal relative mx-auto w-full max-w-sm md:col-span-5 md:max-w-none">
-            <div className="reveal clip-reveal media-zoom aspect-[4/5] overflow-hidden rounded-[2rem] bg-secondary">
-              {/* To change the photo, replace /public/img/stella-amoo-white-shirt-gold-jewelry.jpg */}
+            <div className="clip-reveal media-zoom aspect-[4/5] overflow-hidden rounded-[2rem] bg-secondary">
+              {/* To change the photo, replace /public/img/stella-amoo-pinstripe-arms-folded.jpg */}
               <img
-                src={img(FOUNDER, 640, { h: 800 })}
-                srcSet={srcSet(FOUNDER, [420, 640, 900], 1.25)}
+                src={img(EXPERT, 640, { h: 800 })}
+                srcSet={srcSet(EXPERT, [420, 640, 900], 1.25)}
                 sizes="(min-width: 768px) 38vw, 90vw"
-                alt="Stella Amoo in a white shirt and gold jewellery, resting her chin on her hands"
+                alt="Stella Amoo in a black pinstripe blazer with her arms folded"
                 width={640}
                 height={800}
                 loading="lazy"
@@ -366,8 +366,8 @@ function Home() {
             <div aria-hidden className="absolute -right-4 -bottom-4 -z-10 size-full rounded-[2rem] border border-brand/30" />
           </div>
           <div className="md:col-span-7">
-            <Eyebrow className="reveal">Meet the founder</Eyebrow>
-            <h2 id="founder-title" className="reveal mt-5 text-4xl sm:text-5xl md:text-[3.5rem]">
+            <Eyebrow className="reveal">Meet the expert</Eyebrow>
+            <h2 id="expert-title" className="reveal mt-5 text-4xl sm:text-5xl md:text-[3.5rem]">
               Hello, I’m Stella.
             </h2>
             <div className="reveal mt-6 space-y-4 text-lg leading-relaxed text-muted-foreground">
