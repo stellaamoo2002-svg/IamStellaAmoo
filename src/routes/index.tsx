@@ -45,11 +45,10 @@ function Home() {
       <section className="grain relative overflow-hidden bg-[#0d0b0b] text-white">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div data-parallax="0.05" className="absolute -top-32 -right-32 size-[34rem] rounded-full bg-brand/25 blur-3xl" />
-          <div data-parallax="0.12" aria-hidden className="text-outline absolute -bottom-10 left-0 font-display text-[22vw] leading-none font-semibold tracking-tight uppercase select-none">Grow</div>
-          <div className="spin-slow absolute top-24 right-[38%] hidden size-40 rounded-full border border-dashed border-brand/25 lg:block" />
-          <div className="absolute bottom-10 left-[-6rem] size-72 rounded-full border border-border" />
+          <div data-parallax="0.12" aria-hidden className="text-outline absolute right-0 -bottom-6 font-display text-[16vw] opacity-60 leading-none font-semibold tracking-tight uppercase select-none">Grow</div>
+          <div className="spin-slow absolute top-16 right-[6%] hidden size-32 rounded-full border border-dashed border-brand/20 lg:block" />
         </div>
-        <div className="container-page grid items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
+        <div className="container-page relative z-10 grid items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
           <div className="lg:col-span-7">
             <Eyebrow className="intro !text-[oklch(0.78_0.1_40)]">Websites · Digital Marketing · Automation</Eyebrow>
             <h1 className="mt-7 text-[3.1rem] sm:text-7xl xl:text-[5.6rem]">
@@ -79,6 +78,23 @@ function Home() {
               </span>
               Scroll to explore
             </div>
+            <dl className="intro intro-4 mt-10 grid max-w-xl grid-cols-3 gap-6 border-t border-white/15 pt-6">
+              <div>
+                <dt className="sr-only">Years of experience</dt>
+                <dd className="font-display text-3xl text-white">4–5<span className="text-brand"> yrs</span></dd>
+                <dd className="mt-1 text-xs tracking-wide text-white/55 uppercase">Squarespace & CMS</dd>
+              </div>
+              <div>
+                <dt className="sr-only">Services</dt>
+                <dd className="font-display text-3xl text-white"><span data-count="10">10</span></dd>
+                <dd className="mt-1 text-xs tracking-wide text-white/55 uppercase">Areas of support</dd>
+              </div>
+              <div>
+                <dt className="sr-only">Journey steps</dt>
+                <dd className="font-display text-3xl text-white"><span data-count="5">5</span><span className="text-brand"> steps</span></dd>
+                <dd className="mt-1 text-xs tracking-wide text-white/55 uppercase">Build to grow</dd>
+              </div>
+            </dl>
           </div>
 
           <div className="intro intro-3 relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
@@ -96,7 +112,7 @@ function Home() {
                 className="size-full object-cover grayscale transition-[filter] duration-700 hover:grayscale-0"
               />
             </div>
-            <div aria-hidden className="absolute -top-8 -left-8 hidden size-28 sm:block">
+            <div aria-hidden className="absolute top-4 left-4 hidden size-24 sm:block">
               <svg viewBox="0 0 100 100" className="spin-slow size-full fill-white/80">
                 <defs><path id="badge-circle" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" /></defs>
                 <text fontSize="9.5" letterSpacing="2.5"><textPath href="#badge-circle">IAMSTELLAAMOO · WEBSITES · GROWTH ·</textPath></text>
@@ -193,7 +209,7 @@ function Home() {
 
             <div className="reveal mt-8 rounded-2xl bg-primary p-6 text-primary-foreground sm:p-8">
               <p className="eyebrow !text-[oklch(0.8_0.07_40)]">Where I come in</p>
-              <p className="mt-4 font-display text-[1.9rem] leading-snug text-white">
+              <p data-fill className="text-fill mt-4 font-display text-[1.9rem] leading-snug">
                 IamStellaAmoo is the human support behind your online business: building, fixing, improving and
                 connecting the pieces so your website actually helps you grow.
               </p>
@@ -289,7 +305,7 @@ function Home() {
       <section className="section bg-background" aria-labelledby="founder-title">
         <div className="container-page grid items-center gap-12 md:grid-cols-12 lg:gap-20">
           <div className="reveal relative mx-auto w-full max-w-sm md:col-span-5 md:max-w-none">
-            <div data-parallax="0.04" className="media-zoom aspect-[4/5] overflow-hidden rounded-[2rem] bg-secondary">
+            <div className="reveal clip-reveal media-zoom aspect-[4/5] overflow-hidden rounded-[2rem] bg-secondary">
               {/* To change the photo, replace /public/img/stella-amoo-white-shirt-gold-jewelry.jpg */}
               <img
                 src={img(FOUNDER, 640, { h: 800 })}

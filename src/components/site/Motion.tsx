@@ -36,6 +36,16 @@ export function Motion() {
           stagger += 1
           el.classList.add('is-inview')
           io.unobserve(el)
+          el.querySelectorAll<HTMLElement>('[data-count]').forEach((counter) => {
+            const target = Number(counter.dataset.count || 0)
+            const start = performance.now()
+            const tick = (now: number) => {
+              const p = Math.min((now - start) / 1400, 1)
+              counter.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))))
+              if (p < 1) requestAnimationFrame(tick)
+            }
+            requestAnimationFrame(tick)
+          })
         }
       },
       { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
@@ -95,6 +105,11 @@ export function Motion() {
         if (barRef.current) {
           barRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
         }
+        document.querySelectorAll<HTMLElement>('[data-fill]').forEach((el) => {
+          const rect = el.getBoundingClientRect()
+          const p = Math.min(Math.max((window.innerHeight * 0.85 - rect.top) / (rect.height + window.innerHeight * 0.35), 0), 1)
+          el.style.setProperty('--fill', `${(p * 100).toFixed(1)}%`)
+        })
         document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
           const speed = Number(el.dataset.parallax || 0.08)
           const rect = el.getBoundingClientRect()
