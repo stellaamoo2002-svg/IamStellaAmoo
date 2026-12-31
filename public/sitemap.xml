@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- If you connect a custom domain, replace the address below in every <loc> (and in robots.txt and src/config/site.ts). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://iamstellaamoo-website.netlify.app/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://iamstellaamoo-website.netlify.app/about</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://iamstellaamoo-website.netlify.app/services</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://iamstellaamoo-website.netlify.app/portfolio</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://iamstellaamoo-website.netlify.app/faqs</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://iamstellaamoo-website.netlify.app/get-a-quote</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://iamstellaamoo-website.netlify.app/privacy</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.iamstellaamoo.com/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.iamstellaamoo.com/about</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.iamstellaamoo.com/services</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.iamstellaamoo.com/portfolio</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.iamstellaamoo.com/faqs</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.iamstellaamoo.com/get-a-quote</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.iamstellaamoo.com/privacy</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

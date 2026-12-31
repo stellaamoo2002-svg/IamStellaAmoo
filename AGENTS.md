@@ -14,6 +14,6 @@ IamStellaAmoo personal-brand site. TanStack Start + Tailwind 4, prerendered to s
 - Forms POST to `/api/contact` (Pages Function + Resend email, honeypot spam check). Do not reintroduce Netlify Forms.
 - Images are served directly from `public/img/` via `img()`/`srcSet()` in `src/lib/seo.ts` (no Netlify Image CDN); each page sets head via `pageHead()`.
 - Tracking scripts load only when IDs are set. Social links with `placeholder: true` (YouTube, Fiverr, Upwork) are hidden everywhere.
-- Logo: `public/img/logo.png` (dark) / `logo-light.png` (footer). `site.url` stays on netlify.app until www.iamstellaamoo.com is connected.
+- Logo: `public/img/logo.png` (dark) / `logo-light.png` (footer). `site.url` is https://www.iamstellaamoo.com (Cloudflare Pages; root redirects to www).
 - Accent colour is `--brand` (brick red); headings Cormorant Garamond, body Manrope.
 - Never invent testimonials, clients or results; demo projects have `demo: true`.
