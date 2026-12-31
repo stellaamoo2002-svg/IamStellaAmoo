@@ -50,11 +50,17 @@ function Home() {
         </div>
         <div className="container-page relative z-10 grid items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
           <div className="lg:col-span-7">
-            <Eyebrow className="intro !text-[oklch(0.78_0.1_40)]">Websites · Digital Marketing · Automation</Eyebrow>
+            <Eyebrow className="intro !text-[oklch(0.76_0.09_16)]">Websites · Digital Marketing · Automation</Eyebrow>
             <h1 className="mt-7 text-[3.1rem] sm:text-7xl xl:text-[5.6rem]">
               <span className="line-mask"><span>Your Website</span></span>
               <span className="line-mask line-mask-2"><span>Should Do More</span></span>
-              <span className="line-mask line-mask-3"><span>Than <em className="text-brand">Exist.</em></span></span>
+              <span className="line-mask line-mask-3"><span>Than{' '}
+                <em className="rotator text-brand">
+                  <span>Exist.</span>
+                  <span aria-hidden>Attract.</span>
+                  <span aria-hidden>Convert.</span>
+                  <span aria-hidden>Grow.</span>
+                </em></span></span>
             </h1>
             <p className="intro intro-3 mt-7 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
               You have a website. But is it bringing in enquiries, helping customers find you, and supporting your
@@ -142,20 +148,6 @@ function Home() {
         </div>
       </div>
 
-      <div className="marquee -mt-3 -rotate-1 overflow-hidden bg-brand py-2.5 text-white shadow-lg" aria-hidden>
-        <div className="marquee-track-rev flex w-max items-center gap-8 pr-8">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex items-center gap-8">
-              {['Get Found', 'Get Enquiries', 'Manage Leads', 'Grow'].map((w) => (
-                <span key={w} className="flex items-center gap-8 text-xs font-bold tracking-[0.28em] whitespace-nowrap uppercase">
-                  {w} <span className="size-1.5 rounded-full bg-white/80" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* STORY */}
       <section className="section bg-secondary" aria-labelledby="story-title">
         <div className="container-page grid gap-14 lg:grid-cols-12">
@@ -208,7 +200,7 @@ function Home() {
             </div>
 
             <div className="reveal mt-8 rounded-2xl bg-primary p-6 text-primary-foreground sm:p-8">
-              <p className="eyebrow !text-[oklch(0.8_0.07_40)]">Where I come in</p>
+              <p className="eyebrow !text-[oklch(0.78_0.08_16)]">Where I come in</p>
               <p data-fill className="text-fill mt-4 font-display text-[1.9rem] leading-snug">
                 IamStellaAmoo is the human support behind your online business: building, fixing, improving and
                 connecting the pieces so your website actually helps you grow.

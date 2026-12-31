@@ -109,7 +109,7 @@ export function QuoteCta({
         <div className="reveal relative overflow-hidden rounded-[1.75rem] bg-primary px-6 py-14 text-primary-foreground sm:px-12 md:px-16 md:py-20">
           <div aria-hidden className="spin-slow pointer-events-none absolute -right-24 -top-24 size-80 rounded-full border border-dashed border-white/15" />
           <div aria-hidden className="pulse-ring pointer-events-none absolute -right-8 -top-8 size-48 rounded-full border border-white/10" />
-          <p className="eyebrow !text-[oklch(0.8_0.07_40)]">Ready when you are</p>
+          <p className="eyebrow !text-[oklch(0.78_0.08_16)]">Ready when you are</p>
           <h2 id="cta-title" className="mt-5 max-w-3xl text-4xl text-white sm:text-5xl md:text-6xl">
             {title}
           </h2>
