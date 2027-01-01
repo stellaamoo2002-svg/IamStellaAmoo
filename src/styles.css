@@ -384,7 +384,7 @@ code {
 /* --- v3: conversion + fixes --- */
 @media (prefers-reduced-motion: no-preference) {
   html.js-motion .clip-reveal { clip-path: inset(0 0 100% 0 round 2rem); transition: clip-path 1.2s cubic-bezier(0.76,0,0.24,1); }
-  html.js-motion .clip-reveal.is-inview { clip-path: inset(0 0 0% 0 round 2rem); }
+  html.js-motion .clip-reveal.is-inview, html.js-motion .reveal.is-inview .clip-reveal { clip-path: inset(0 0 0% 0 round 2rem); }
   .text-fill {
     background: linear-gradient(90deg, #fff var(--fill, 0%), oklch(1 0 0 / 0.28) var(--fill, 0%));
     -webkit-background-clip: text; background-clip: text; color: transparent;
